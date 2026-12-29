@@ -11,18 +11,18 @@ pre_count() {
 
 transform() {
     # make lowercase
-    # remove possessives in the form of 's
-    # keep only words with four or more characters
-    # remove non-ascii vowels
-    # remove words ending with es
-    # remove words ending with most consonants and s
-    # remove words with apostrophes
     sed -i 's/.*/\L&/' american-english
+    # remove possessives in the form of 's
     sed -i "s/'s//g" american-english
+    # keep only words with four or more characters
     sed -Eni '/[a-z-]{4,}/p' american-english
+    # remove non-ascii vowels
     sed -Ei '/[áéêíøóöñúü]/d' american-english
+    # remove words ending with es
     sed -i '/\b.*es$/d' american-english
+    # remove words ending with most consonants and s
     sed -Ei '/[bcdfghjklmnpqrtvwxyz]s$/d' american-english
+    # remove words with apostrophes
     sed -Ei "/[a-z]'[a-z]/d" american-english
     sort american-english | uniq > ae
     mv ae american-english
